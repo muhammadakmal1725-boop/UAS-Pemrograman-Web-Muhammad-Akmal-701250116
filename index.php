@@ -1,5 +1,44 @@
 <?php
-// TAHAP 3: KODE SESSION & PEMBUATAN OBJECT AKAN DITULIS DI SINI
+session_start();
+require_once 'TiketBioskop.php';
+
+// Siapkan array session untuk menyimpan riwayat transaksi
+if (!isset($_SESSION['riwayat_tiket'])) {
+    $_SESSION['riwayat_tiket'] = [];
+}
+
+// Fitur reset riwayat
+if (isset($_GET['reset'])) {
+    $_SESSION['riwayat_tiket'] = [];
+    header("Location: index.php");
+    exit;
+}
+
+$error = "";
+$sukses = "";
+
+// Proses saat tombol Pesan Tiket diklik
+if (isset($_POST['pesan'])) {
+    // Membuat Object dari class TiketBioskop
+    $tiket = new TiketBioskop(
+        $_POST['nama'],
+        $_POST['film'],
+        $_POST['studio'],
+        $_POST['hari'],
+        $_POST['jumlah']
+    );
+
+    // Jalankan validasi dari Object
+    $pesanError = $tiket->validasi();
+
+    if ($pesanError !== "") {
+        $error = $pesanError;
+    } else {
+        // Simpan hasil olahan Object ke dalam Session
+        $_SESSION['riwayat_tiket'][] = $tiket->getDataTiket();
+        $sukses = "Tiket berhasil dipesan!";
+    }
+}
 ?>
 <!DOCTYPE html>
 <html lang="id">
