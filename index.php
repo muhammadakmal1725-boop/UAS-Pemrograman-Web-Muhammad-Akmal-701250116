@@ -1,0 +1,84 @@
+<?php
+// TAHAP 3: KODE SESSION & PEMBUATAN OBJECT AKAN DITULIS DI SINI
+?>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Tiket Bioskop - UAS Pemrograman Web 2</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-dark bg-dark mb-4 shadow-sm">
+    <div class="container">
+        <span class="navbar-brand fw-bold">CineTix — Sistem Tiket Bioskop</span>
+        <span class="text-light small">Muhammad Akmal (701250116)</span>
+    </div>
+</nav>
+
+<div class="container mb-5">
+    <div class="row g-4">
+        <!-- Form Input Pemesanan -->
+        <div class="col-md-5">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-primary text-white fw-semibold">
+                    Form Pemesanan Tiket
+                </div>
+                <div class="card-body">
+                    <form method="POST" action="">
+                        <div class="mb-3">
+                            <label class="form-label">Nama Pembeli</label>
+                            <input type="text" name="nama" class="form-control" placeholder="Masukkan nama lengkap">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Pilih Film</label>
+                            <select name="film" class="form-select">
+                                <option value="Avengers: Doomsday">Avengers: Doomsday</option>
+                                <option value="Interstellar Re-Release">Interstellar Re-Release</option>
+                                <option value="Agak Laen 2">Agak Laen 2</option>
+                                <option value="Spider-Man: Beyond">Spider-Man: Beyond</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Jenis Studio</label>
+                            <select name="studio" class="form-select">
+                                <option value="Reguler">Reguler (Rp40.000)</option>
+                                <option value="Premiere">Premiere (Rp75.000)</option>
+                                <option value="IMAX">IMAX (Rp90.000)</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Hari Tayang</label>
+                            <select name="hari" class="form-select">
+                                <option value="Weekday">Weekday (Senin–Jumat)</option>
+                                <option value="Weekend">Weekend (Sabtu–Minggu +Rp10.000)</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Jumlah Tiket (Diskon 10% min. 5 tiket)</label>
+                            <input type="number" name="jumlah" class="form-control" placeholder="1 - 10">
+                        </div>
+
+                        <button type="submit" name="pesan" class="btn btn-primary w-100">
+                            Pesan Tiket
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Area Output & Riwayat -->
+        <div class="col-md-7">
+            <!-- TAHAP 4: NOTIFIKASI & TABEL PERULANGAN FOREACH AKAN DITULIS DI SINI -->
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
