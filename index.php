@@ -114,7 +114,64 @@ if (isset($_POST['pesan'])) {
 
         <!-- Area Output & Riwayat -->
         <div class="col-md-7">
-            <!-- TAHAP 4: NOTIFIKASI & TABEL PERULANGAN FOREACH AKAN DITULIS DI SINI -->
+            <!-- Pesan Error / Sukses -->
+            <?php if ($error !== ""): ?>
+                <div class="alert alert-danger"><?= htmlspecialchars($error); ?></div>
+            <?php endif; ?>
+
+            <?php if ($sukses !== ""): ?>
+                <div class="alert alert-success"><?= htmlspecialchars($sukses); ?></div>
+            <?php endif; ?>
+
+            <!-- Tabel Riwayat Pemesanan -->
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+                    <span class="fw-semibold">Daftar E-Tiket Terpesan</span>
+                    <a href="?reset=1" class="btn btn-sm btn-outline-light">Reset</a>
+                </div>
+                <div class="card-body">
+                    <?php if (empty($_SESSION['riwayat_tiket'])): ?>
+                        <p class="text-muted text-center my-3">Belum ada transaksi tiket.</p>
+                    <?php else: ?>
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-striped align-middle small">
+                                <thead class="table-secondary">
+                                    <tr>
+                                        <th>No</th>
+                                        <th>Pembeli & Film</th>
+                                        <th>Detail</th>
+                                        <th>Kursi</th>
+                                        <th>Total Bayar</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <?php $no = 1; ?>
+                                    <?php foreach ($_SESSION['riwayat_tiket'] as $item): ?>
+                                        <tr>
+                                            <td><?= $no++; ?></td>
+                                            <td>
+                                                <strong><?= htmlspecialchars($item['nama']); ?></strong><br>
+                                                <?= htmlspecialchars($item['film']); ?>
+                                            </td>
+                                            <td>
+                                                <?= $item['studio']; ?> (<?= $item['hari']; ?>)<br>
+                                                <?= $item['jumlah']; ?> tiket × Rp<?= number_format($item['harga_satuan'], 0, ',', '.'); ?>
+                                                <?php if ($item['diskon'] > 0): ?>
+                                                    <br><span class="badge bg-success">Diskon: -Rp<?= number_format($item['diskon'], 0, ',', '.'); ?></span>
+                                                <?php endif; ?>
+                                            </td>
+                                            <td><span class="badge bg-primary"><?= $item['kursi']; ?></span></td>
+                                            <td class="fw-bold text-primary">
+                                                Rp<?= number_format($item['total'], 0, ',', '.'); ?>
+                                            </td>
+                                        </tr>
+                                    <?php endforeach; ?>
+                                </tbody>
+                            </table>
+                        </div>
+                    <?php endif; ?>
+                </div>
+            </div>
         </div>
     </div>
 </div>
